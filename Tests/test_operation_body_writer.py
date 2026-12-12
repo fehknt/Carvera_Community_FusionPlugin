@@ -411,3 +411,44 @@ def test_write_body_restores_rapid_move_and_removes_feed(tmp_path):
         "Z0\n"
         "G1 (Rapid movement end)\n"
     )
+
+
+def test_body_writer_omits_work_offsets_when_enabled(tmp_path):
+    Settings._items = dict(Settings._default_settings)
+    Settings._items[Settings.OMIT_WORK_OFFSET] = True
+    context = OperationContext(0, processingSettings=ProcessingSettings.capture())
+    context.tempFilePath = tmp_path / "operation.nc"
+    context.tempFilePath.write_text(
+        "T1 M6\nG54\nG0 A0\nG90 G55 G0 X10 Y5\nG1 X20 (G54 in comment)\nM30\n",
+        encoding="utf-8",
+    )
+    context.bodyStartLine = 0
+    context.tailStartLine = 5
+    context.rotationLine = 2
+    context.rotationAngle = 45
+
+    output = StringIO()
+    write_body(context, output)
+
+    assert output.getvalue() == (
+        "T1 M6\n"
+        "(Rotating a-axis between setups)\n"
+        "G90 G53 G0 Z-3 Y-100\n"
+        "G90 G0 A45\n"
+        "G90 G0 X10 Y5\n"
+        "G1 X20 (G54 in comment)\n"
+    )
+
+
+def test_body_writer_keeps_work_offsets_by_default(tmp_path):
+    Settings._items = dict(Settings._default_settings)
+    context = OperationContext(0, processingSettings=ProcessingSettings.capture())
+    context.tempFilePath = tmp_path / "operation.nc"
+    context.tempFilePath.write_text("T1 M6\nG54\nG1 X1\nM30\n", encoding="utf-8")
+    context.bodyStartLine = 0
+    context.tailStartLine = 3
+
+    output = StringIO()
+    write_body(context, output)
+
+    assert output.getvalue() == "T1 M6\nG54\nG1 X1\n"

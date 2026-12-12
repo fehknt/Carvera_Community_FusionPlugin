@@ -1,5 +1,7 @@
 from io import StringIO
 
+import pytest
+
 from addin_import import import_addin_module
 
 
@@ -44,3 +46,24 @@ def test_remove_feed_does_not_remove_comment_text():
     line = "G1 X10 F250 (keep F999)"
 
     assert Line.remove_feed_from_line(line) == "G1 X10  (keep F999)"
+
+
+@pytest.mark.parametrize(
+    ("line", "expected"),
+    [
+        ("G54\n", None),
+        ("N20 G55\n", None),
+        ("G54.1 P2\n", None),
+        ("G90 G54 G0 X10 Y5\n", "G90 G0 X10 Y5\n"),
+        ("G0G59X1\n", "G0X1\n"),
+        ("G90 G56\n", "G90\n"),
+        ("G54 (select WCS)\n", "(select WCS)\n"),
+        ("(G54 stays in comments)\n", "(G54 stays in comments)\n"),
+        ("G1 X54 Y-55\n", "G1 X54 Y-55\n"),
+        ("G540 G5\n", "G540 G5\n"),
+        ("G59.1\n", "G59.1\n"),
+        ("\n", "\n"),
+    ],
+)
+def test_strip_work_offset(line, expected):
+    assert Line.strip_work_offset(line) == expected

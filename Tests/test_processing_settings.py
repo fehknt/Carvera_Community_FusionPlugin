@@ -20,3 +20,11 @@ def test_capture_returns_an_immutable_snapshot():
     assert snapshot.numericName is True
     with pytest.raises(FrozenInstanceError):
         snapshot.numericName = False
+
+
+def test_capture_reads_omit_work_offset_and_defaults_it_off():
+    Settings._items = dict(Settings._default_settings)
+    assert ProcessingSettings.capture().omitWorkOffset is False
+
+    Settings._items[Settings.OMIT_WORK_OFFSET] = True
+    assert ProcessingSettings.capture().omitWorkOffset is True

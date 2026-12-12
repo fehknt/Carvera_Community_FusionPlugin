@@ -79,3 +79,33 @@ def test_rotation_not_required_for_single_setup():
     context = SimpleNamespace(selected=[FakeSetup("Only", 0, "X")])
 
     assert setups_module.a_axis_rotation_required(context) == (False, [])
+
+
+def offset_setup(name, offset):
+    return SimpleNamespace(name=name, work_offset=offset)
+
+
+def test_work_offset_issues_empty_when_all_setups_use_default():
+    context = SimpleNamespace(
+        selected=[offset_setup("A", 0), offset_setup("B", 1), offset_setup("C", None)]
+    )
+
+    assert setups_module.get_work_offset_issues(context) == []
+
+
+def test_work_offset_issues_lists_every_setup_when_offsets_differ():
+    context = SimpleNamespace(
+        selected=[offset_setup("A", 0), offset_setup("B", 2), offset_setup("C", 8)]
+    )
+
+    assert setups_module.get_work_offset_issues(context) == [
+        ("A", "G54"),
+        ("B", "G55"),
+        ("C", "G54.1 P2"),
+    ]
+
+
+def test_work_offset_issues_reported_when_all_share_a_non_default_offset():
+    context = SimpleNamespace(selected=[offset_setup("A", 3), offset_setup("B", 3)])
+
+    assert setups_module.get_work_offset_issues(context) == [("A", "G56"), ("B", "G56")]

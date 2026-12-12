@@ -73,6 +73,12 @@ class Setup():
         return self._fusionAdapter.origin(self.ctx.setup)
 
     @property
+    def work_offset(self) -> int | None:
+        """The setup's work offset number (0 is the post's default, G54), or None if unknown."""
+        reader = getattr(self._fusionAdapter, "work_offset", None)
+        return None if reader is None else reader(self.ctx.setup)
+
+    @property
     def z_normal(self):
         return self._fusionAdapter.normal(self.ctx.setup, (0, 0, 1))
     

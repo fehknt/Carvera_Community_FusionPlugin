@@ -36,6 +36,13 @@ class FusionSetupAdapter:
         vector.normalize()
         return vector
 
+    def work_offset(self, setup) -> int | None:
+        try:
+            parameter = raw_setup(setup).parameters.itemByName("job_workOffset")
+            return None if parameter is None else castCAMParam.ToInt(parameter)
+        except Exception:
+            return None
+
     def global_vector(self, direction: tuple[float, float, float]):
         return Vector3D.create(*direction)
 

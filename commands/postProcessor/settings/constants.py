@@ -67,6 +67,8 @@ class Constants:
     REPLACE_ONLY_SELECTED:              Final[str] = 'replaceOnlySelected'
     # G-code to Precede Tool Change
     TOOL_CHANGE:                        Final[str] = 'toolChange'
+    # If work offset words (G54-G59, G54.1 Pn) should be removed from the output
+    OMIT_WORK_OFFSET:                   Final[str] = 'omitWorkOffset'
     # G-codes that ends the header section
     HEADER_END_CODES:                   Final[str] = 'headerEndCodes'
     #endregion

@@ -30,6 +30,33 @@ class Line():
 
     _RE_FEED = re.compile(r'(^|\s)F[+-]?\d+(?:\.\d*)?(?=\s|$)', re.IGNORECASE)
 
+    # Work offset words: G54-G59 and G54.1 with its P word.
+    _RE_WORK_OFFSET = re.compile(
+        r"(?<![A-Z])G0*(?:54\.1\s*P\s*\d+|5[4-9])(?![0-9.])\s*",
+        re.IGNORECASE,
+    )
+
+    @classmethod
+    def strip_work_offset(cls, line: str) -> str | None:
+        """Remove work offset words from the code part of a line.
+
+        Returns None when nothing but a line number is left, so the
+        caller drops the line. Comments are left untouched.
+        """
+        hasNewline = line.endswith("\n")
+        text = line[:-1] if hasNewline else line
+        commentStart = text.find("(")
+        code = text if commentStart < 0 else text[:commentStart]
+        comment = "" if commentStart < 0 else text[commentStart:]
+        if not cls._RE_WORK_OFFSET.search(code):
+            return line
+        stripped = cls._RE_WORK_OFFSET.sub("", code).rstrip()
+        if re.fullmatch(r"\s*(N[0-9]+)?\s*", stripped, re.IGNORECASE) and not comment:
+            return None
+        if stripped and comment:
+            stripped += " "
+        return stripped + comment + ("\n" if hasNewline else "")
+
     @classmethod
     def write_line(cls, fileHandler: TextIO, line: str) -> None:
         """Write one line, removing an input line number when present."""

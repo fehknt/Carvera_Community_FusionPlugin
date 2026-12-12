@@ -22,6 +22,7 @@ class ProcessingSettings:
     rapidMovesMaxSteps: int
     headerEndCodes: str
     endCodes: str
+    omitWorkOffset: bool = False
 
     @classmethod
     def capture(cls) -> "ProcessingSettings":
@@ -44,4 +45,5 @@ class ProcessingSettings:
             rapidMovesMaxSteps=3 if maximum_steps is None else maximum_steps,
             headerEndCodes=Settings.get(Settings.HEADER_END_CODES) or "",
             endCodes=Settings.get(Settings.END_CODES) or "",
+            omitWorkOffset=bool(Settings.get(Settings.OMIT_WORK_OFFSET)),
         )

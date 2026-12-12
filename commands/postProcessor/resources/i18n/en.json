@@ -97,6 +97,10 @@
       "TOOLTIP: Minimum rapid move distance (mm)": "Minimum rapid move distance",
       "TOOLTIP TEXT: Minimum rapid move distance (mm)": "The minimum movement distance to add rapid movements to. To limit the jerkyness of the machine you can set a limit of the shortest distance the machine needs to move to change from a cutting move (<i>G1</i>) to a rapid move (<i>G0</i>).",
 
+      "Omit work offset (G54-G59)": "Omit work offset (G54-G59)",
+      "TOOLTIP: Omit work offset (G54-G59)": "Omit work offset (G54-G59)",
+      "TOOLTIP TEXT: Omit work offset (G54-G59)": "Remove work offset codes (<i>G54</i>-<i>G59</i>, <i>G54.1 Pn</i>) from the output so the program runs in whatever work coordinate system is active on the machine.<p>All selected setups then run in that one work coordinate system, so only use this when they share the same work offset.",
+
       "Add line numbers": "Add line numbers",
       "TOOLTIP: Add line numbers": "Add line numbers",
       "TOOLTIP TEXT: Add line numbers": "Add line numbers to each line of each output file.",

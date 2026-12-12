@@ -114,6 +114,14 @@ class GCodeTab(Constants):
         setRapidMovesMinimumDistanceEnabled(rapidMoves) # Initialize state based on current value after Minimum Rapid Restore Distance input is created
         #endregion
 
+        #region Omit work offset checkbox
+        omitWorkOffset = gCodeTab.children.addBoolValueInput(cls.OMIT_WORK_OFFSET_ID, Strings('Omit work offset (G54-G59)'), True, "", bool(Settings(Settings.OMIT_WORK_OFFSET)))
+        omitWorkOffset.tooltip = Strings("TOOLTIP: Omit work offset (G54-G59)")
+        omitWorkOffset.tooltipDescription = Strings("TOOLTIP TEXT: Omit work offset (G54-G59)")
+
+        EventRegistry.register(cls.OMIT_WORK_OFFSET_ID, lambda checkbox: Settings(Settings.OMIT_WORK_OFFSET, checkbox.value))
+        #endregion
+
         blocksGroup = gCodeTab.children.addGroupCommandInput("_GCODE_ANCHORS_GROUP_ID", Strings("G-code Blocks"))
         blocksGroup.isExpanded = False
 

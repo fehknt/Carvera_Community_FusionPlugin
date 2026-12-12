@@ -189,6 +189,12 @@ Sources:
 - **MCB-094 — Confirmed intent:** A result file shall receive one tail after all body content assigned to that file.
 - **MCB-095 — Source-observed:** Tail copying begins at the detected tail-start line and continues to end of the temporary operation file.
 
+### Work offset
+
+- **MCB-158 — Confirmed intent:** When `Omit work offset` is enabled, every line written to a result file has its work offset words (`G54`–`G59`, `G54.1 P<n>`) removed from the code part, so the program runs in the WCS active on the machine. This covers post output and lines the writer adds itself. A line left with nothing but a line number is dropped; comments are not changed.
+- **MCB-159 — Confirmed intent:** When `Omit work offset` is enabled, the header start includes a comment noting that the work offset was omitted.
+- **MCB-160 — Confirmed intent:** Before processing with `Omit work offset` enabled, if any selected setup's work offset is not the default (0 or 1, `G54`), a warning lists every selected setup with its work offset and lets the user cancel. Setups whose work offset cannot be read are left out of the check.
+
 ## 9. A-axis rotation and shrink
 
 ### Rotation
@@ -236,7 +242,7 @@ Default settings are defined in [`commands/postProcessor/settings/settings.py`](
 - **MCB-132 — Source-observed:** Missing settings shall be populated from local defaults and then built-in defaults. Persisted defaults are merged with the current built-in schema even when their version already matches, so missing keys are restored.
 - **MCB-133 — Source-observed:** Settings shall be saved to active-document attributes when the add-in stops.
 - **MCB-134 — Confirmed intent:** Overwrite and clear-folder options are safety-sensitive session choices and are not intended as persistent defaults.
-- **MCB-135 — Source-observed:** Default grouping is `SETUP`; tool combining, numeric naming, flat output, A-axis rotation, rapid restoration, overwrite, and clear-folder behavior default to disabled.
+- **MCB-135 — Source-observed:** Default grouping is `SETUP`; tool combining, numeric naming, flat output, A-axis rotation, rapid restoration, work offset omission, overwrite, and clear-folder behavior default to disabled.
 - **MCB-136 — Source-observed:** Default tail markers are `M5`, `M9`, and `M30`; default header-end markers are `G20` and `G21`.
 
 ## 12. Output mutation and failure behavior

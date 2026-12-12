@@ -14,6 +14,7 @@ class HeaderWriterSettings:
     restoreRapidMoves: bool
     rapidMovesMaxSteps: int
     rapidMovesMinimumDistance: float
+    omitWorkOffset: bool = False
 
     @classmethod
     def from_processing_settings(cls, settings) -> "HeaderWriterSettings":
@@ -21,6 +22,7 @@ class HeaderWriterSettings:
             settings.restoreRapidMoves,
             settings.rapidMovesMaxSteps,
             settings.rapidMovesMinimumDistance,
+            settings.omitWorkOffset,
         )
 
 def write_header_start(
@@ -44,6 +46,8 @@ def write_header_start(
                 maximumSteps = settings.rapidMovesMaxSteps,
                 minimumDistance = settings.rapidMovesMinimumDistance
             ))
+        if settings.omitWorkOffset:
+            ctx.write_line(fileHandle, "(Work offset omitted: runs in the active WCS)")
         line = tempFile.readline()
         row = 0
 

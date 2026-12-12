@@ -21,7 +21,8 @@ import os
 
 from ..setups.setups import (
     a_axis_rotation_required,
-    get_wcs_alignment_issues
+    get_wcs_alignment_issues,
+    get_work_offset_issues
 )
 from ..programs import Programs
 from ..settings.settings import Settings
@@ -36,6 +37,7 @@ from ..setups.setups_context import SetupsContext
 from .layout.layout import PostDialogLayout
 from .event_registry import EventRegistry
 from .overwrite_confirmation import create_overwrite_confirmation
+from .work_offset_confirmation import confirm_omit_work_offset
 from .state import can_process
 
 class PostDialog(PostDialogLayout):
@@ -238,6 +240,9 @@ class PostDialog(PostDialogLayout):
                 Utils.log('PostDialog: User cancelled operation due to unaligned WCS.', LogLevels.InfoLogLevel)
                 return
 
+
+        if Settings(Settings.OMIT_WORK_OFFSET) and not confirm_omit_work_offset(ui, get_work_offset_issues(cls._ctx)):
+            return
 
         if Programs.Current is not None and not Programs.Current.machine_has_a_axis:
             needAAxisRotation, setups = a_axis_rotation_required(cls._ctx)

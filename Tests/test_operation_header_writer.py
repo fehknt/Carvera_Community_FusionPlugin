@@ -112,3 +112,29 @@ def test_write_header_combines_all_header_sections(tmp_path):
     )
 
     assert "(Header comment)\n(T7 Tool description)\nG21\n" in output
+
+
+def test_write_header_start_notes_omitted_work_offset(tmp_path):
+    context = operation_context(tmp_path)
+
+    output = read_written_output(
+        tmp_path,
+        lambda file_handle: header_writer.write_header_start(
+            context, file_handle, header_settings(omitWorkOffset=True)
+        ),
+    )
+
+    assert "(Work offset omitted: runs in the active WCS)\n" in output
+
+
+def test_write_header_start_omits_note_by_default(tmp_path):
+    context = operation_context(tmp_path)
+
+    output = read_written_output(
+        tmp_path,
+        lambda file_handle: header_writer.write_header_start(
+            context, file_handle, header_settings()
+        ),
+    )
+
+    assert "Work offset" not in output

@@ -84,6 +84,7 @@ class Settings(Constants, metaclass=_SettingsMeta):
         Constants.REPLACE_STRING:               "",
         Constants.REPLACE_ONLY_SELECTED:        True,
         Constants.HEADER_END_CODES:             "G20\nG21",
+        Constants.OMIT_WORK_OFFSET:             False,
     }
     #endregion
 

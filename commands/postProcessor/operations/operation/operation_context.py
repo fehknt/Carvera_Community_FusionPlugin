@@ -47,8 +47,15 @@ class OperationContext:
         # in the last operation otherwise it will break things.
         return self.shrinkLine != -1
 
-    def write_line(self, fileHandle: TextIO, line: str) -> None: self.lineWriter.write_line(fileHandle, line)
-    def write(self, fileHandle: TextIO, line: str) -> None: self.lineWriter.write(fileHandle, line)
+    def write_line(self, fileHandle: TextIO, line: str) -> None: self.write(fileHandle, line + "\n")
+
+    def write(self, fileHandle: TextIO, line: str) -> None:
+        if self.processingSettings is not None and self.processingSettings.omitWorkOffset:
+            stripped = self.lineWriter.strip_work_offset(line)
+            if stripped is None:
+                return
+            line = stripped
+        self.lineWriter.write(fileHandle, line)
 
     def match_line(self, line: str) -> Match[str] | None:
         return self.lineWriter._PARSE_LINE_RE.match(line)

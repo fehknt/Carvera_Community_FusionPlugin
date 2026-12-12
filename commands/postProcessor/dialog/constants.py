@@ -41,6 +41,7 @@ class Constants:
     FILE_NAME_ID = 'fileName'
     HEADER_CODES_ID = 'headerEndCodes'
     WCS_NOT_ALIGNED_ID = 'WCSNotAligned'
+    OMIT_WORK_OFFSET_ID = 'omitWorkOffset'
     SELECT_ALL_SETUPS_ID = 'selectAllSetups'
     GCODE_ANCHORS_TAB_ID = 'gcodeAnchorsTab'
     RAPID_MOVES_MINIMUM_DISTANCE_ID = 'rapidMovesMinimumDistance'
